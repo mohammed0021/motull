@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "Car" ADD COLUMN "carColor" TEXT;
+ALTER TABLE "Car" ADD COLUMN "carModel" TEXT;
+ALTER TABLE "Car" ADD COLUMN "notes" TEXT;

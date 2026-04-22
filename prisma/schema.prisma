@@ -1,0 +1,59 @@
+// Motul Oil Service Management System - Database Schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Car {
+  id           Int       @id @default(autoincrement())
+  plateNumber  String    @unique
+  ownerName    String?
+  phone        String?
+  carModel     String?
+  carColor     String?
+  notes        String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  services     Service[]
+}
+
+model OilType {
+  id       Int       @id @default(autoincrement())
+  brand    String
+  name     String
+  priceIQD Float     @default(0)
+  services Service[]
+
+  @@unique([brand, name])
+}
+
+model Service {
+  id                Int      @id @default(autoincrement())
+  carId             Int
+  car               Car      @relation(fields: [carId], references: [id], onDelete: Cascade)
+  oilTypeId         Int
+  oilType           OilType  @relation(fields: [oilTypeId], references: [id])
+  currentKilometers Int
+  nextKilometers    Int
+  oilLevel          String   @default("Full") // Full, Medium, Low
+  oilChangeDate     DateTime
+  oilFilterChanged  Boolean  @default(false)
+  serviceFeeIQD     Float    @default(0)
+  totalPriceIQD     Float    @default(0)
+  notes             String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Settings {
+  id                  Int    @id @default(1)
+  shopName            String @default("Motul")
+  defaultServiceFeeIQD Float @default(5000)
+  oilBrands           String @default("Motul")
+  defaultOilBrand     String @default("Motul")
+}

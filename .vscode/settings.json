@@ -1,0 +1,7 @@
+{
+  "mssql.intelliSense.enableErrorChecking": false,
+  "files.associations": {
+    "prisma/schema.prisma": "plaintext",
+    "prisma/migrations/**/*.sql": "plaintext"
+  }
+}
